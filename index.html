@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="光影校园：校园影视作品展示与留言平台，静态演示项目。">
+  <title>光影校园 · 校园影视作品展示与留言平台</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="site-page">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">光</span>
+        <span class="brand-text">
+          <strong>光影校园</strong>
+          <small>校园影视作品展示与留言平台</small>
+        </span>
+      </a>
+      <nav class="header-nav" aria-label="主导航">
+        <a class="nav-link" href="#works">作品展映</a>
+        <a class="nav-link nav-admin" href="admin.html">进入后台</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <p class="eyebrow">CAMPUS FILM SCREENING · 2026</p>
+        <h1>把校园的故事<br><em>投上银幕</em></h1>
+        <p class="hero-desc">
+          这里展映同学们自主创作的短片、纪录片、动画与微电影。
+          点开一部作品，写下你的观后感，让创作者听见回响。
+        </p>
+        <div class="hero-stats">
+          <div class="stat">
+            <strong id="statWorks">0</strong>
+            <span>展映作品</span>
+          </div>
+          <div class="stat">
+            <strong id="statMessages">0</strong>
+            <span>观众留言</span>
+          </div>
+          <div class="stat">
+            <strong id="statTypes">4</strong>
+            <span>作品类型</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="works-section container" id="works">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">SCREENING ROOM</p>
+          <h2>作品展映</h2>
+        </div>
+        <div class="filter-bar" id="filterBar" role="group" aria-label="按类型筛选作品">
+          <button class="filter-btn active" type="button" data-type="全部">全部</button>
+          <button class="filter-btn" type="button" data-type="短片">短片</button>
+          <button class="filter-btn" type="button" data-type="纪录片">纪录片</button>
+          <button class="filter-btn" type="button" data-type="动画">动画</button>
+          <button class="filter-btn" type="button" data-type="微电影">微电影</button>
+        </div>
+      </div>
+
+      <div class="work-grid" id="workGrid"></div>
+      <p class="empty" id="worksEmpty" hidden>该类型下暂时还没有作品，换个分类看看吧。</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-brand">光影校园</p>
+        <p>校园影视作品展示与留言平台 · 学生课程作业</p>
+      </div>
+      <p class="demo-note">
+        说明：本网站为静态演示项目，账号密码与所有数据仅保存在当前浏览器的 localStorage 中，
+        清理浏览器数据后将会重置，不适合真实生产环境。
+      </p>
+    </div>
+  </footer>
+
+  <!-- 作品详情与留言弹窗 -->
+  <div class="modal" id="workModal" hidden>
+    <div class="modal-backdrop" data-close="true"></div>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" type="button" aria-label="关闭弹窗">&times;</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="store.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

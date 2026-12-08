@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>后台管理 · 光影校园</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="admin-page">
+  <header class="admin-topbar">
+    <div class="container admin-topbar-inner">
+      <a class="brand brand-light" href="index.html">
+        <span class="brand-mark" aria-hidden="true">光</span>
+        <span class="brand-text">
+          <strong>光影校园</strong>
+          <small>后台管理</small>
+        </span>
+      </a>
+      <div class="admin-topbar-actions">
+        <a class="btn btn-ghost btn-sm" href="index.html">返回前台</a>
+        <button class="btn btn-outline-light btn-sm" id="logoutBtn" type="button" hidden>退出登录</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <!-- 登录 -->
+    <section class="login-wrap container" id="loginView" hidden>
+      <div class="login-card">
+        <p class="eyebrow">ADMIN LOGIN</p>
+        <h1>后台管理登录</h1>
+        <p class="login-tip">演示账号：LHL&nbsp;&nbsp;|&nbsp;&nbsp;密码：123456</p>
+        <form class="stack" id="loginForm">
+          <label for="username">账号
+            <input id="username" name="username" type="text" autocomplete="username" placeholder="请输入账号" required>
+          </label>
+          <label for="password">密码
+            <input id="password" name="password" type="password" autocomplete="current-password" placeholder="请输入密码" required>
+          </label>
+          <p class="form-error" id="loginError" hidden>账号或密码不正确，请重试。</p>
+          <button class="btn btn-primary btn-block" type="submit">登录</button>
+        </form>
+        <p class="demo-note">
+          本页面为静态演示项目，账号密码写在前端代码中，登录状态只保存在当前浏览器会话里，
+          请勿用于真实生产环境。
+        </p>
+      </div>
+    </section>
+
+    <!-- 管理面板 -->
+    <section class="container admin-dashboard" id="dashboardView" hidden>
+      <div class="admin-head">
+        <div>
+          <p class="eyebrow">DASHBOARD</p>
+          <h1>后台管理</h1>
+          <p class="muted">管理展映作品与观众留言</p>
+        </div>
+        <button class="btn btn-primary" id="openWorkFormBtn" type="button">新增作品</button>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span>作品总数</span>
+          <strong id="adminStatWorks">0</strong>
+        </div>
+        <div class="stat-card">
+          <span>留言总数</span>
+          <strong id="adminStatMessages">0</strong>
+        </div>
+        <div class="stat-card">
+          <span>未查看留言</span>
+          <strong id="adminStatUnviewed">0</strong>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="tabs" role="tablist" aria-label="后台管理分类">
+          <button class="tab active" type="button" role="tab" aria-selected="true" data-tab="works">作品管理</button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-tab="messages">留言管理</button>
+        </div>
+
+        <div class="tab-panel" id="tabWorks">
+          <div class="table-wrap" id="worksTableWrap">
+            <table class="data-table" id="worksTable">
+              <thead>
+                <tr>
+                  <th scope="col">作品</th>
+                  <th scope="col">类型</th>
+                  <th scope="col">留言数量</th>
+                  <th scope="col">操作</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <p class="empty" id="adminWorksEmpty" hidden>还没有作品，点击右上角“新增作品”添加第一部。</p>
+        </div>
+
+        <div class="tab-panel" id="tabMessages" hidden>
+          <div class="panel-toolbar">
+            <label class="inline-field" for="msgFilter">状态筛选
+              <select id="msgFilter">
+                <option value="all">全部</option>
+                <option value="unviewed">未查看</option>
+                <option value="viewed">已查看</option>
+              </select>
+            </label>
+          </div>
+          <div class="table-wrap" id="messagesTableWrap">
+            <table class="data-table" id="messagesTable">
+              <thead>
+                <tr>
+                  <th scope="col">所属作品</th>
+                  <th scope="col">留言内容</th>
+                  <th scope="col">提交时间</th>
+                  <th scope="col">状态</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <p class="empty" id="adminMessagesEmpty" hidden>当前筛选条件下暂无留言。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-brand">光影校园 · 后台</p>
+        <p>校园影视作品展示与留言平台 · 学生课程作业</p>
+      </div>
+      <p class="demo-note">
+        说明：本网站为静态演示项目，账号密码与所有数据仅保存在当前浏览器的 localStorage 中，
+        清理浏览器数据后将会重置，不适合真实生产环境。
+      </p>
+    </div>
+  </footer>
+
+  <!-- 新增作品弹窗 -->
+  <div class="modal" id="workFormModal" hidden>
+    <div class="modal-backdrop" data-close-form="true"></div>
+    <div class="modal-panel modal-panel-narrow" role="dialog" aria-modal="true" aria-labelledby="workFormTitle">
+      <button class="modal-close" id="workFormClose" type="button" aria-label="关闭弹窗">&times;</button>
+      <div class="modal-body">
+        <p class="eyebrow">NEW WORK</p>
+        <h2 id="workFormTitle">新增影视作品</h2>
+        <form class="work-form" id="workForm">
+          <div class="form-grid">
+            <label for="workTitle">作品名称 *
+              <input id="workTitle" type="text" maxlength="40" placeholder="例如：窗外的夏天" required>
+            </label>
+            <label for="workType">类型 *
+              <select id="workType" required>
+                <option value="短片">短片</option>
+                <option value="纪录片">纪录片</option>
+                <option value="动画">动画</option>
+                <option value="微电影">微电影</option>
+              </select>
+            </label>
+            <label for="workCreator">主创 / 班级
+              <input id="workCreator" type="text" maxlength="60" placeholder="例如：高三(2)班 · 林晓">
+            </label>
+            <label for="workCover">图片链接 / 图标（可选）
+              <input id="workCover" type="text" maxlength="300" placeholder="https://... 或 🎬">
+            </label>
+            <div class="form-field span-2">
+              <span class="field-label">封面图片（本机选择）</span>
+              <div class="cover-picker">
+                <div class="cover-preview-wrap">
+                  <div class="cover-preview">
+                    <img id="coverPreviewImg" alt="封面预览" hidden>
+                    <span class="cover-placeholder" id="coverPlaceholder">点击图片框<br>从本机选择图片</span>
+                  </div>
+                  <input class="cover-file-input" id="workCoverFile" type="file" accept="image/*" aria-label="选择本机封面图片">
+                </div>
+                <div class="cover-picker-side">
+                  <button class="btn btn-ghost btn-sm" id="pickCoverBtn" type="button">选择本机图片</button>
+                  <button class="btn btn-danger-ghost btn-sm" id="clearCoverBtn" type="button" hidden>移除图片</button>
+                  <p class="hint">支持 JPG / PNG / WebP，图片会自动压缩后保存在浏览器本地。</p>
+                </div>
+              </div>
+            </div>
+            <label class="span-2" for="workSummary">作品简介 *
+              <textarea id="workSummary" rows="4" maxlength="300" placeholder="简要介绍作品内容与创作背景" required></textarea>
+            </label>
+          </div>
+          <div class="modal-actions">
+            <button class="btn btn-ghost" type="button" data-close-form="true">取消</button>
+            <button class="btn btn-primary" type="submit">保存作品</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="store.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
